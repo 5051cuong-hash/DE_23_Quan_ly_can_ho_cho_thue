@@ -355,8 +355,75 @@ public:
 };
 
 // ============================================================================
-// KIEM THU NHANH PHAN 1, 2, 3
+// PHAN 4: LOP CanHoCaoCap (Da ke thua CanHoChungCu va CanHoNoiThat)
 // ============================================================================
+class CanHoCaoCap : public CanHoChungCu, public CanHoNoiThat {
+public:
+    static constexpr double PHI_DICH_VU_QUAN_GIA = 1000000.0;
+
+    CanHoCaoCap() : CanHo(), CanHoChungCu(), CanHoNoiThat() {}
+
+    CanHoCaoCap(const char* maCH,
+                const char* tenChu,
+                const char* toaNha,
+                int tang,
+                double dienTich,
+                double giaThue,
+                double phiQL,
+                int soChoDo,
+                double phiDo,
+                int mucNoiThat,
+                double phiNT,
+                const char* loaiNT)
+        : CanHo(maCH, tenChu, toaNha, tang, dienTich, giaThue),
+          CanHoChungCu(maCH, tenChu, toaNha, tang, dienTich, giaThue, phiQL, soChoDo, phiDo),
+          CanHoNoiThat(maCH, tenChu, toaNha, tang, dienTich, giaThue, mucNoiThat, phiNT, loaiNT) {}
+
+    CanHoCaoCap(const CanHoCaoCap& other)
+        : CanHo(other), CanHoChungCu(other), CanHoNoiThat(other) {}
+
+    CanHoCaoCap& operator=(const CanHoCaoCap& other) {
+        if (this != &other) {
+            CanHo::operator=(other);
+            phiQL = other.phiQL;
+            soChoDo = other.soChoDo;
+            phiDo = other.phiDo;
+            mucNoiThat = other.mucNoiThat;
+            phiNT = other.phiNT;
+            ganChuoi(loaiNT, other.loaiNT);
+        }
+        return *this;
+    }
+
+    ~CanHoCaoCap() override = default;
+
+    // Tien thue = giaThue + dienTich*phiQL + soChoDo*phiDo + mucNoiThat*phiNT + 1,000,000
+    double tinhTienThue() const override {
+        return giaThue + dienTich * phiQL + soChoDo * phiDo +
+               mucNoiThat * phiNT + PHI_DICH_VU_QUAN_GIA;
+    }
+
+    void nhap() override {
+        CanHo::nhap();
+        nhapRiengChungCu();
+        nhapRiengNoiThat();
+    }
+
+    void xuat() const override {
+        cout << "[Cao cap] ";
+        CanHo::xuat();
+        xuatRiengChungCu();
+        xuatRiengNoiThat();
+        cout << " | Phi quan gia: " << fixed << setprecision(0) << PHI_DICH_VU_QUAN_GIA << " VND"
+             << " | Tong thue: " << fixed << setprecision(0) << tinhTienThue() << " VND\n";
+    }
+};
+
+// ============================================================================
+// KIEM THU NHANH PHAN 1, 2, 3, 4
+// (Bi vo hieu hoa khi ghep vao chuong trinh tong hop qua DE23_KHONG_DUNG_MAIN_TV1)
+// ============================================================================
+#ifndef DE23_KHONG_DUNG_MAIN_TV1
 int main() {
     CanHoChungCu cc1("CC01", "Nguyen Van An", "A1", 8, 75.5, 10000000, 15000, 1, 1200000);
     CanHoChungCu cc2("CC02", "Tran Thi Binh", "B2", 8, 82.0, 11000000, 15000, 2, 1200000);
@@ -375,5 +442,13 @@ int main() {
     cout << "cc1 < cc2: " << (cc1 < cc2 ? "Dung" : "Sai") << "\n";
     cout << "cc2 > 14000000: " << (cc2 > 14000000.0 ? "Dung" : "Sai") << "\n";
 
+    cout << "\n=== KIEM TRA PHAN 4: CanHoCaoCap ===\n";
+    CanHoCaoCap vip1("VIP01", "Vu Quoc Khanh", "S1", 25, 110.0, 20000000,
+                     20000, 2, 1500000, 3, 2500000, "Chau Au");
+    CanHoCaoCap vip2(vip1);
+    vip1.xuat();
+    vip2.xuat();
+
     return 0;
 }
+#endif // DE23_KHONG_DUNG_MAIN_TV1

@@ -9,9 +9,18 @@
 // tuong ung vao dau file (hoac thay main trong file tong hop) va bien dich.
 // ============================================================================
 
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <string>
+
+// Khi bien dich rieng file nay, tu dong nap code cua TV1 (1.cpp) va TV2 (phan_5_6_7.hpp).
+// Khi bien dich qua main.cpp o thu muc goc, cac file da duoc include san.
+#ifndef DE23_DA_NAP_LOP_CO_SO
+#define DE23_KHONG_DUNG_MAIN_TV1
+#include "../1.cpp"
+#include "../thanh_vien_2/phan_5_6_7.hpp"
+#endif
 
 using namespace std;
 
@@ -136,12 +145,12 @@ void chayMenuPhanA() {
                     xoaBoDemNhap();
                 }
                 xoaBoDemNhap();
-                cout << "So can ho co tien thue > " << nguong << " VND: "
+                cout << "So can ho co tien thue > " << fixed << setprecision(0) << nguong << " VND: "
                      << san.demTienThueLonHon(nguong) << "\n";
                 break;
             }
             case 6:
-                cout << "Tong tien thue hang thang: "
+                cout << "Tong tien thue hang thang: " << fixed << setprecision(0)
                      << san.tinhTongTienThue() << " VND\n";
                 break;
             case 7:
@@ -223,7 +232,7 @@ void chayMenuPhanB() {
                 ds.hienThi();
                 break;
             case 3:
-                cout << "Trung binh tien thue hang thang: "
+                cout << "Trung binh tien thue hang thang: " << fixed << setprecision(0)
                      << ds.tinhTrungBinhTienThue() << " VND\n";
                 break;
             case 4: {
@@ -246,7 +255,7 @@ void chayMenuPhanB() {
             case 6: {
                 string loai = nhapChuoiDong(
                     "Nhap loai can ho (CanHoChungCu / CanHoNoiThat / CanHoCaoCap): ");
-                cout << "Tong tien thue loai " << loai << ": "
+                cout << "Tong tien thue loai " << loai << ": " << fixed << setprecision(0)
                      << ds.tongTienThueTheoLoai(loai) << " VND\n";
                 break;
             }
@@ -266,6 +275,11 @@ void chayMenuPhanB() {
                 cout << "Lua chon khong hop le!\n";
         }
     } while (chon != 0);
+
+    // Giai phong cac can ho da cap phat dong
+    for (int i = 0; i < ds.getSoLuong(); ++i) {
+        delete ds[i];
+    }
 }
 
 // ============================================================================
